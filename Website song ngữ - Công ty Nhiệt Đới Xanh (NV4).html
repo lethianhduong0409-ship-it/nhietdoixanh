@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>绿热带农产品进出口有限公司 | Nhiệt Đới Xanh Agri</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts (Inter + Noto Sans SC) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Load Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#143D29',
+              primary: '#1E8449',
+              light: '#F4F9F5',
+              accent: '#D68910',
+              gold: '#F5B041',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tab-active {
+      color: #F5B041;
+      border-bottom: 2px solid #F5B041;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-in-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Top Mandatory Notice Bar -->
+  <div class="bg-brand-accent text-white text-xs sm:text-sm font-medium py-1.5 px-4 text-center tracking-wide">
+    <i class="fa-solid fa-circle-info mr-1.5"></i> Tài liệu bài thi – không phát hành (CHIN1826 – A.2.9)
+  </div>
+
+  <!-- Navigation Header (Bilingual 3 Pages) -->
+  <header class="bg-brand-dark text-white sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center py-3 gap-3">
+        <!-- Brand Logo & Name -->
+        <a href="#home" onclick="switchTab('home'); return false;" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-md shrink-0 overflow-hidden p-0.5">
+            <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/01_Logo_Nhiet_Doi_Xanh.png" onerror="this.src='https://placehold.co/100x100/FFFFFF/1E8449?text=NDX'" alt="Logo Nhiệt Đới Xanh" class="w-full h-full object-contain rounded-full">
+          </div>
+          <div class="leading-tight">
+            <div class="font-black text-base sm:text-lg tracking-wide text-white group-hover:text-brand-gold transition">
+              绿热带农产品进出口有限公司
+            </div>
+            <div class="text-xs text-emerald-200 font-medium">
+              Nhiệt Đới Xanh Agri · Tropical Green Export
+            </div>
+          </div>
+        </a>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap justify-center items-center gap-2 sm:gap-5 text-sm sm:text-base font-semibold">
+          <button id="nav-home" onclick="switchTab('home')" class="nav-btn tab-active px-2 py-2 transition hover:text-brand-gold flex items-center gap-1.5">
+            <i class="fa-solid fa-house text-xs"></i> <span data-lang="zh">首页</span><span data-lang="vi" class="hidden">Trang chủ</span>
+          </button>
+          <button id="nav-products" onclick="switchTab('products')" class="nav-btn px-2 py-2 text-emerald-100 transition hover:text-brand-gold flex items-center gap-1.5">
+            <i class="fa-solid fa-box-open text-xs"></i> <span data-lang="zh">产品与服务</span><span data-lang="vi" class="hidden">Sản phẩm & Dịch vụ</span>
+          </button>
+          <button id="nav-contact" onclick="switchTab('contact')" class="nav-btn px-2 py-2 text-emerald-100 transition hover:text-brand-gold flex items-center gap-1.5">
+            <i class="fa-solid fa-envelope text-xs"></i> <span data-lang="zh">联系我们</span><span data-lang="vi" class="hidden">Liên hệ</span>
+          </button>
+          <!-- Language Toggle Button -->
+          <button id="lang-toggle-btn" onclick="toggleLanguage()" class="ml-1 bg-brand-gold hover:bg-amber-400 text-brand-dark text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full shadow-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-language text-base"></i> <span id="lang-label">VI / 中文</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow">
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: 首页 / TRANG CHỦ                   -->
+    <!-- ========================================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Banner -->
+      <div class="relative bg-brand-dark text-white overflow-hidden">
+        <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/08_Cang_Cat_Lai_xuat_khau.webp" onerror="this.src='https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1600&q=80'" alt="Cảng Cát Lái xuất khẩu" class="absolute inset-0 w-full h-full object-cover opacity-25">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div class="max-w-3xl">
+            <span class="inline-block bg-brand-gold/20 border border-brand-gold text-brand-gold text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full mb-5">
+              HACCP · ISO 22000 · VietGAP 认证
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-black leading-tight mb-4">
+              <span data-lang="zh">将越南优质热带农产品<br class="hidden sm:inline">直供中国广东及华南市场</span>
+              <span data-lang="vi" class="hidden">Cung ứng trực tiếp nông sản nhiệt đới Việt Nam<br class="hidden sm:inline">sang thị trường Quảng Đông & Hoa Nam</span>
+            </h1>
+            <p class="text-base sm:text-lg text-emerald-100 mb-8 leading-relaxed">
+              <span data-lang="zh">绿热带农产品进出口有限公司（2019年成立）— 专注深加工软干果、优质坚果与烘焙研磨咖啡正贸出口。</span>
+              <span data-lang="vi" class="hidden">Công ty TNHH Xuất nhập khẩu Nông sản Nhiệt Đới Xanh – Chuyên chế biến sâu và xuất khẩu chính ngạch trái cây sấy dẻo, hạt dinh dưỡng và cà phê rang xay từ năm 2019.</span>
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="switchTab('products')" class="bg-brand-gold hover:bg-amber-400 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                <span data-lang="zh">查看产品与数据</span><span data-lang="vi" class="hidden">Xem sản phẩm & số liệu</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="toggleAIChat()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2">
+                <i class="fa-solid fa-robot text-brand-gold"></i> <span data-lang="zh">AI 在线咨询</span><span data-lang="vi" class="hidden">Tư vấn AI trực tuyến</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics Bar -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-emerald-100 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-brand-primary">2019</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">成立年份 · Năm thành lập</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-emerald-100 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-brand-accent">3,500 吨</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">年产能 / Công suất (Giả định)</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-emerald-100 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-brand-primary">150+ 户</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">VietGAP 合作农户</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-emerald-100 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-brand-accent">5 天</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">吉来港 → 黄埔港海运</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilingual Company Introduction (Using NV1 Post-Edited Translation) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100">
+            <div class="flex items-center gap-2 text-brand-primary font-bold text-sm mb-2">
+              <i class="fa-solid fa-building"></i> 企业简介 / GIỚI THIỆU ĐƠN VỊ
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark mb-5">
+              绿热带农产品进出口有限公司
+            </h2>
+            <p class="text-slate-700 leading-relaxed mb-5 text-base sm:text-lg">
+              绿热带农产品进出口有限公司（课程模拟企业）是一家总部位于越南胡志明市、专注于高品质热带农产品深加工与出口的企业。公司成立于2019年，在九龙江三角洲设有符合HACCP及ISO 22000国际标准的现代化加工厂，年产能达3,500吨。绿热带直连150多家符合VietGAP认证的合作农户，实现从种植、采收至包装的全链路源头品控。依托深耕国际市场的专业团队与严苛的质检体系，我们致力于将越南最具代表性的优质特色农产品拓展至亚洲市场，重点深耕中国广东及华南地区。
+            </p>
+            <div class="border-t border-slate-100 pt-4 text-sm text-slate-500 leading-relaxed">
+              <strong class="text-slate-700">Tiếng Việt:</strong> Công ty TNHH Xuất nhập khẩu Nông sản Nhiệt Đới Xanh là doanh nghiệp chuyên chế biến và xuất khẩu nông sản nhiệt đới chất lượng cao tại TP. Hồ Chí Minh, sở hữu nhà máy đạt chuẩn HACCP & ISO 22000 (công suất 3.500 tấn/năm) và liên kết trực tiếp hơn 150 nông hộ VietGAP.
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100">
+              <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/02_Vung_nguyen_lieu_thanh_long.jpg" onerror="this.src='https://placehold.co/600x260/1E8449/FFFFFF?text=Vung+Nguyen+Lieu+VietGAP'" alt="Vùng nguyên liệu thanh long VietGAP" class="w-full h-44 object-cover">
+              <div class="px-5 py-3 bg-emerald-50/60 flex items-center justify-between text-xs font-semibold text-brand-dark">
+                <span><i class="fa-solid fa-seedling text-brand-primary mr-1.5"></i>VietGAP 合作原料区 / Vùng nguyên liệu</span>
+                <span class="text-brand-primary">150+ 户</span>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-brand-accent flex items-center justify-center shrink-0 text-xl">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-brand-dark text-lg">全链路源头品控</h3>
+                <p class="text-sm text-slate-600 mt-1">Kiểm soát chặt chẽ từ khâu canh tác VietGAP, thu hoạch đến đóng gói.</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-brand-primary flex items-center justify-center shrink-0 text-xl">
+                <i class="fa-solid fa-file-contract"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-brand-dark text-lg">原产地证书 C/O Form E</h3>
+                <p class="text-sm text-slate-600 mt-1">Đầy đủ hồ sơ kiểm dịch thực vật, thông quan xuất khẩu chính ngạch.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: 产品与服务 / SẢN PHẨM & DỊCH VỤ    -->
+    <!-- ========================================== -->
+    <section id="page-products" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-brand-primary font-bold text-sm uppercase tracking-wider">核心产品与出口数据</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-dark mt-1">产品与服务 / Sản phẩm & Dịch vụ</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            三大深加工农产品系列 · 2024–2025 出口增长概览 · 在线互动调研
+          </p>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 hover:shadow-md transition">
+            <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/03_Xoai_say_deo.jpg" onerror="this.src='https://placehold.co/600x380/F5B041/143D29?text=Dried+Mango'" alt="和禄沙芒干" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <div class="text-xs font-bold text-brand-accent mb-1">软干果系列 / TRÁI CÂY SẤY DẺO</div>
+              <h3 class="font-bold text-brand-dark text-lg">和禄沙芒干 / Xoài cát Hòa Lộc sấy dẻo</h3>
+              <p class="text-sm text-slate-600 mt-2">低温冷冻干燥技术，锁住自然果香，零防腐剂添加。</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 hover:shadow-md transition">
+            <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/04_Thanh_long_ruot_do_say.jpg" onerror="this.src='https://placehold.co/600x380/C0392B/FFFFFF?text=Red+Dragon+Fruit'" alt="红心火龙果干" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <div class="text-xs font-bold text-brand-accent mb-1">软干果系列 / TRÁI CÂY SẤY DẺO</div>
+              <h3 class="font-bold text-brand-dark text-lg">红心火龙果干 / Thanh long ruột đỏ sấy</h3>
+              <p class="text-sm text-slate-600 mt-2">色泽自然鲜亮，口感清甜软糯，符合现代健康零食趋势。</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 hover:shadow-md transition">
+            <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/05_Mit_nghe_say_gion.jpg" onerror="this.src='https://placehold.co/600x380/D4AC0D/143D29?text=Jackfruit+Chips'" alt="姜黄菠萝蜜干" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <div class="text-xs font-bold text-brand-accent mb-1">软干果系列 / TRÁI CÂY SẤY DẺO</div>
+              <h3 class="font-bold text-brand-dark text-lg">姜黄菠萝蜜干 / Mít nghệ sấy giòn</h3>
+              <p class="text-sm text-slate-600 mt-2">原片酥脆不油腻，保留热带菠萝蜜浓郁香气。</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 hover:shadow-md transition">
+            <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/06_Hat_dieu_rang_muoi.jpg" onerror="this.src='https://placehold.co/600x380/8D6E63/FFFFFF?text=Roasted+Cashews'" alt="平福盐焗腰果" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <div class="text-xs font-bold text-brand-primary mb-1">优质坚果系列 / HẠT DINH DƯỠNG</div>
+              <h3 class="font-bold text-brand-dark text-lg">平福盐焗腰果 / Hạt điều rang muối</h3>
+              <p class="text-sm text-slate-600 mt-2">颗粒分级均匀，高端真空包装，香脆可口。</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 hover:shadow-md transition">
+            <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/07_Hat_mac_ca_nut_vo.jpg" onerror="this.src='https://placehold.co/600x380/6D4C41/FFFFFF?text=Macadamia+Nuts'" alt="开口夏威夷果" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <div class="text-xs font-bold text-brand-primary mb-1">优质坚果系列 / HẠT DINH DƯỠNG</div>
+              <h3 class="font-bold text-brand-dark text-lg">开口夏威夷果 / Hạt mắc ca nứt vỏ</h3>
+              <p class="text-sm text-slate-600 mt-2">饱满奶香，易剥壳设计，适合商超及礼盒渠道。</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 hover:shadow-md transition">
+            <img src="./04.%20T%C6%B0%20li%E1%BB%87u%20h%C3%ACnh%20%E1%BA%A3nh/08_Cang_Cat_Lai_xuat_khau.webp" onerror="this.src='https://placehold.co/600x380/3E2723/FFFFFF?text=Cat+Lai+Port+Export'" alt="吉来港正贸出口" class="w-full h-48 object-cover">
+            <div class="p-5">
+              <div class="text-xs font-bold text-brand-primary mb-1">海运物流与正贸 / LOGISTICS & C/O</div>
+              <h3 class="font-bold text-brand-dark text-lg">吉来港直航 / Xuất khẩu chính ngạch</h3>
+              <p class="text-sm text-slate-600 mt-2">胡志明市吉来港至广州黄埔港仅需 5 天，配齐 C/O Form E。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Data Chart / Infographic Summary (NV2) -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100 mb-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold text-brand-accent uppercase">NV2 · 数据信息图概览</span>
+              <h3 class="text-2xl font-bold text-brand-dark">出口业务增长对比 (2024–2025)</h3>
+            </div>
+            <span class="text-xs bg-emerald-50 text-brand-primary font-semibold px-3 py-1 rounded-full self-start sm:self-auto">
+              来源：企业假定数据 & 越南海关总署
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Bar Chart 1 -->
+            <div class="bg-brand-light rounded-xl p-5">
+              <div class="flex justify-between items-center mb-3">
+                <span class="font-bold text-brand-dark">对华出口产量（吨）— 假定</span>
+                <span class="text-sm font-bold text-brand-primary">+30.8%</span>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs text-slate-600 mb-1"><span>2024</span><span>1,850 吨</span></div>
+                  <div class="w-full bg-slate-200 rounded-full h-4">
+                    <div class="bg-slate-400 h-4 rounded-full" style="width: 76%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-brand-dark mb-1"><span>2025</span><span>2,420 吨</span></div>
+                  <div class="w-full bg-slate-200 rounded-full h-4">
+                    <div class="bg-brand-primary h-4 rounded-full" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar Chart 2 -->
+            <div class="bg-brand-light rounded-xl p-5">
+              <div class="flex justify-between items-center mb-3">
+                <span class="font-bold text-brand-dark">对华出口营收（百万美元）— 假定</span>
+                <span class="text-sm font-bold text-brand-accent">+33.3%</span>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs text-slate-600 mb-1"><span>2024</span><span>4.2 M USD</span></div>
+                  <div class="w-full bg-slate-200 rounded-full h-4">
+                    <div class="bg-slate-400 h-4 rounded-full" style="width: 75%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-brand-dark mb-1"><span>2025</span><span>5.6 M USD</span></div>
+                  <div class="w-full bg-slate-200 rounded-full h-4">
+                    <div class="bg-brand-accent h-4 rounded-full" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-4">
+            注：参考行业真实数据，越南对华果蔬出口总额由 2024 年的 46.3 亿美元增长至 2025 年的 53.1 亿美元（来源：越南海关总署 & VINAFRUIT）。
+          </p>
+        </div>
+
+        <!-- Interactive Poll (NV3 Simulation) -->
+        <div class="bg-brand-dark text-white rounded-2xl p-6 sm:p-8 shadow-md">
+          <div class="max-w-3xl mx-auto text-center">
+            <span class="inline-block text-xs font-bold text-brand-gold bg-brand-gold/15 border border-brand-gold/40 px-3 py-1 rounded-full mb-3">
+              NV3 · 线上互动投票 / BÌNH CHỌN TRỰC TUYẾN
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold mb-2">贵司现阶段最优先关注的合作产品系列是？</h3>
+            <p class="text-emerald-200 text-sm mb-6">点击选项即可实时查看投票反馈 / Nhấn chọn để gửi ý kiến ưu tiên</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+              <button onclick="voteOption('A. 软干果系列')" class="p-4 rounded-xl bg-white/10 hover:bg-brand-primary border border-white/20 transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-brand-gold text-brand-dark font-black flex items-center justify-center shrink-0">A</span>
+                <div>
+                  <div class="font-bold">软干果系列</div>
+                  <div class="text-xs text-emerald-100">芒果干 · 火龙果干 · 菠萝蜜干</div>
+                </div>
+              </button>
+              <button onclick="voteOption('B. 优质坚果系列')" class="p-4 rounded-xl bg-white/10 hover:bg-brand-primary border border-white/20 transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-brand-gold text-brand-dark font-black flex items-center justify-center shrink-0">B</span>
+                <div>
+                  <div class="font-bold">优质坚果系列</div>
+                  <div class="text-xs text-emerald-100">平福盐焗腰果 · 开口夏威夷果</div>
+                </div>
+              </button>
+              <button onclick="voteOption('C. 烘焙研磨咖啡系列')" class="p-4 rounded-xl bg-white/10 hover:bg-brand-primary border border-white/20 transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-brand-gold text-brand-dark font-black flex items-center justify-center shrink-0">C</span>
+                <div>
+                  <div class="font-bold">烘焙研磨咖啡系列</div>
+                  <div class="text-xs text-emerald-100">罗布斯塔 · 阿拉比卡拼配</div>
+                </div>
+              </button>
+              <button onclick="voteOption('D. OEM/ODM 贴牌代工')" class="p-4 rounded-xl bg-white/10 hover:bg-brand-primary border border-white/20 transition flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-brand-gold text-brand-dark font-black flex items-center justify-center shrink-0">D</span>
+                <div>
+                  <div class="font-bold">OEM/ODM 贴牌代工</div>
+                  <div class="text-xs text-emerald-100">双语包装定制 · 正贸通关</div>
+                </div>
+              </button>
+            </div>
+            <div id="vote-result" class="mt-5 text-sm font-semibold text-brand-gold min-h-[24px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: 联系我们 / LIÊN HỆ                 -->
+    <!-- ========================================== -->
+    <section id="page-contact" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-brand-primary font-bold text-sm uppercase tracking-wider">合作保障与联系方式</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-dark mt-1">联系我们 / Liên hệ</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Supplementary Paragraph (Mandatory NV1 Text) -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100">
+            <h3 class="text-xl font-bold text-brand-dark mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-handshake text-brand-accent"></i> 客户支持与交易条款
+            </h3>
+            <p class="text-slate-700 leading-relaxed text-base mb-5">
+              我们于周一至周六通过电子邮件及电话为客户提供全程支持。订单将在<strong>一个工作日内</strong>完成确认。支持<strong>银行转账</strong>或<strong>信用卡</strong>支付。凡首次下单或签署首份合同的客户，均可享<strong>95折优惠（立减5%）</strong>，并享<strong>免费中文商务咨询服务</strong>。
+            </p>
+            <div class="bg-brand-light rounded-xl p-4 text-sm text-slate-600 leading-relaxed border border-emerald-100">
+              <strong class="text-brand-dark">Tiếng Việt:</strong> Chúng tôi hỗ trợ khách hàng qua email và điện thoại từ thứ Hai đến thứ Bảy. Đơn hàng được xác nhận trong vòng một ngày làm việc. Khách hàng có thể thanh toán bằng chuyển khoản ngân hàng hoặc thẻ tín dụng. Với đơn hàng hoặc hợp đồng đầu tiên, chúng tôi giảm 5% và tư vấn miễn phí bằng tiếng Trung.
+            </div>
+          </div>
+
+          <!-- Contact Information Card -->
+          <div class="bg-brand-dark text-white rounded-2xl p-6 sm:p-8 shadow-md">
+            <h3 class="text-xl font-bold text-brand-gold mb-5 flex items-center gap-2">
+              <i class="fa-solid fa-address-card"></i> 中国市场部 / Bộ phận Thị trường TQ
+            </h3>
+            <ul class="space-y-4 text-sm sm:text-base text-emerald-50">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-building text-brand-gold mt-1"></i>
+                <div>
+                  <div class="font-bold text-white">越南绿热带农产品进出口有限公司</div>
+                  <div class="text-xs text-emerald-200">Công ty TNHH XNK Nông sản Nhiệt Đới Xanh</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot text-brand-gold mt-1"></i>
+                <div>
+                  <div class="font-bold text-white">越南胡志明市第5郡安阳王路280号</div>
+                  <div class="text-xs text-emerald-200">Số 280 Đường An Dương Vương, Quận 5, TP.HCM</div>
+                </div>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-envelope text-brand-gold"></i>
+                <span class="font-medium">china.sales@nhietdoixanh-agri.vn</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-phone text-brand-gold"></i>
+                <span class="font-medium">电话/微信 (Tel/WeChat)：(+84) 908 686 888</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-globe text-brand-gold"></i>
+                <span class="font-medium">www.nongsannhietdoixanh.example</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-dark text-emerald-200 text-center py-6 px-4 text-xs sm:text-sm border-t border-white/10">
+    <p class="font-semibold text-white mb-1">
+      © 2026 绿热带农产品进出口有限公司 · Công ty TNHH XNK Nông sản Nhiệt Đới Xanh
+    </p>
+    <p>Tài liệu bài thi – không phát hành · Học phần CHIN1826 (Bài đánh giá A.2.9)</p>
+  </footer>
+
+  <!-- Floating AI Consultant Button -->
+  <button onclick="toggleAIChat()" id="ai-fab" class="fixed bottom-5 right-5 z-50 bg-brand-primary hover:bg-brand-dark text-white px-4 py-3 rounded-full shadow-2xl border-2 border-brand-gold flex items-center gap-2 font-bold text-sm transition transform hover:scale-105">
+    <i class="fa-solid fa-robot text-brand-gold text-lg"></i>
+    <span data-lang="zh">AI 商务顾问</span>
+    <span data-lang="vi" class="hidden">AI Tư vấn</span>
+  </button>
+
+  <!-- AI Consultant Chat Window -->
+  <div id="ai-chat-modal" class="hidden fixed bottom-20 right-5 z-50 w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden flex flex-col max-h-[75vh]">
+    <!-- Chat Header -->
+    <div class="bg-brand-dark text-white px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center font-bold">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <div class="font-bold text-sm leading-tight">
+            <span data-lang="zh">绿热带 AI 商务顾问</span>
+            <span data-lang="vi" class="hidden">Trợ lý AI Nhiệt Đới Xanh</span>
+          </div>
+          <div class="text-[11px] text-emerald-200">
+            <span data-lang="zh">支持中/越双语即时咨询</span>
+            <span data-lang="vi" class="hidden">Hỗ trợ tư vấn song ngữ Việt – Trung</span>
+          </div>
+        </div>
+      </div>
+      <button onclick="toggleAIChat()" class="text-emerald-200 hover:text-white text-lg px-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="ai-chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-brand-light text-sm">
+      <div class="bg-white border border-emerald-100 rounded-2xl rounded-tl-sm p-3 shadow-sm text-slate-700">
+        <p class="font-bold text-brand-primary text-xs mb-1">AI 商务顾问 / Trợ lý AI</p>
+        <p>您好！我是绿热带农产品进出口有限公司的AI商务顾问。我可以为您解答关于<strong>产品系列、OEM代工、1个工作日确认、付款方式及首单95折优惠</strong>等问题。<br><span class="text-xs text-slate-500 mt-1 block">Xin chào! Tôi có thể tư vấn về sản phẩm, gia công OEM, thanh toán và ưu đãi 5% đơn đầu tiên.</span></p>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+      <button onclick="sendQuickQuestion('贵司有哪些核心产品？')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-brand-dark px-2.5 py-1 rounded-full transition">核心产品?</button>
+      <button onclick="sendQuickQuestion('付款方式和首单优惠是什么？')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-brand-dark px-2.5 py-1 rounded-full transition">付款与优惠?</button>
+      <button onclick="sendQuickQuestion('Thời gian xác nhận đơn hàng?')" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-brand-dark px-2.5 py-1 rounded-full transition">Xác nhận đơn?</button>
+    </div>
+
+    <!-- Chat Input -->
+    <form onsubmit="handleAIChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+      <input id="ai-chat-input" type="text" placeholder="输入问题 / Nhập câu hỏi..." class="flex-1 text-sm border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-brand-primary">
+      <button type="submit" id="ai-send-btn" class="bg-brand-primary hover:bg-brand-dark text-white px-3.5 py-2 rounded-xl transition">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
+  <script>
+    let currentLang = 'zh';
+
+    function switchTab(tabName) {
+      // Hide all sections
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      // Remove active styles from all nav buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('text-emerald-100');
+      });
+
+      // Show selected section
+      document.getElementById('page-' + tabName).classList.add('active');
+      const activeBtn = document.getElementById('nav-' + tabName);
+      activeBtn.classList.add('tab-active');
+      activeBtn.classList.remove('text-emerald-100');
+
+      // Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'vi' : 'zh';
+      document.querySelectorAll('[data-lang="zh"]').forEach(el => {
+        el.classList.toggle('hidden', currentLang !== 'zh');
+      });
+      document.querySelectorAll('[data-lang="vi"]').forEach(el => {
+        el.classList.toggle('hidden', currentLang !== 'vi');
+      });
+      document.getElementById('lang-label').textContent = currentLang === 'zh' ? 'VI / 中文' : '中文 / VI';
+    }
+
+    function voteOption(label) {
+      const resultEl = document.getElementById('vote-result');
+      resultEl.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> 已收到您的意向反馈：<strong>' + label + '</strong>（感谢参与！）';
+    }
+
+    function toggleAIChat() {
+      const modal = document.getElementById('ai-chat-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('ai-chat-input').focus();
+      }
+    }
+
+    function sendQuickQuestion(text) {
+      document.getElementById('ai-chat-input').value = text;
+      handleAIChatSubmit(new Event('submit'));
+    }
+
+    function appendChatMessage(role, htmlContent) {
+      const container = document.getElementById('ai-chat-messages');
+      const wrapper = document.createElement('div');
+      if (role === 'user') {
+        wrapper.className = 'bg-brand-primary text-white rounded-2xl rounded-tr-sm p-3 ml-8 shadow-sm';
+        wrapper.textContent = htmlContent;
+      } else {
+        wrapper.className = 'bg-white border border-emerald-100 rounded-2xl rounded-tl-sm p-3 mr-4 shadow-sm text-slate-700';
+        wrapper.innerHTML = htmlContent;
+      }
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+      return wrapper;
+    }
+
+    async function callGeminiWithBackoff(userQuery) {
+      const systemPrompt = `You are the bilingual (Chinese & Vietnamese) AI Business Consultant for "Công ty TNHH Xuất nhập khẩu Nông sản Nhiệt Đới Xanh / 绿热带农产品进出口有限公司".
+Respond concisely, politely, and accurately in the same language the user asks (Chinese or Vietnamese).
+Company facts:
+- Founded in 2019 in Ho Chi Minh City, Vietnam; HACCP & ISO 22000 certified factory in Mekong Delta (capacity 3,500 tons/year, 150+ VietGAP farms).
+- Main products: 1) Soft dried fruits (Hòa Lộc mango, red dragon fruit, jackfruit chips - freeze-dried, no preservatives); 2) Nuts (Bình Phước salted roasted cashews, cracked macadamia); 3) Roasted ground coffee (Robusta & Arabica blend).
+- Services: OEM/ODM private label, bilingual packaging, phytosanitary certificates, C/O Form E for official export via Cát Lái Port to Huangpu Port (5 days) or Hữu Nghị border gate.
+- Support hours: Monday to Saturday via email (china.sales@nhietdoixanh-agri.vn) and phone/WeChat (+84 908 686 888).
+- Order confirmation: within 1 business day.
+- Payment methods: bank transfer or credit card.
+- First order/contract promotion: 5% discount (95折) + free Chinese business consultation.`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      let delay = 1000;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const result = await response.json();
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+        } catch (err) {
+          if (attempt < 2) {
+            await new Promise(res => setTimeout(res, delay));
+            delay *= 2;
+          }
+        }
+      }
+      return currentLang === 'zh'
+        ? '目前AI顾问繁忙。您可直接联系：china.sales@nhietdoixanh-agri.vn 或电话/微信 (+84) 908 686 888。我司1个工作日内确认订单，首单享95折优惠！'
+        : 'Trợ lý AI hiện đang bận. Quý khách vui lòng liên hệ trực tiếp: china.sales@nhietdoixanh-agri.vn hoặc ĐT/WeChat (+84) 908 686 888. Đơn hàng xác nhận trong 1 ngày làm việc, giảm 5% đơn đầu tiên!';
+    }
+
+    async function handleAIChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      input.value = '';
+      appendChatMessage('user', query);
+
+      const loadingEl = appendChatMessage('bot', '<i class="fa-solid fa-spinner fa-spin mr-1.5 text-brand-primary"></i> 正在思考 / Đang trả lời...');
+      const reply = await callGeminiWithBackoff(query);
+      loadingEl.innerHTML = `<p class="font-bold text-brand-primary text-xs mb-1">AI 商务顾问 / Trợ lý AI</p><p class="whitespace-pre-line">${reply}</p>`;
+    }
+  </script>
+</body>
+</html>
